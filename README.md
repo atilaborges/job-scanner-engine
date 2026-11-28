@@ -29,7 +29,9 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 ## Phase 15 batches
 - [Batch 15.1 — Contracts and security](docs/phase-15-1-contracts-security.md): **passed locally, 46 tests.**
 - [Batch 15.2 — Private criteria validation](docs/phase-15-2-profile-validation.md): **passed locally, 57 total tests.**
-- [Batch 15.3 — Storage foundation](docs/phase-15-3-storage.md): **passed locally, 69 total tests.**\n- [Batch 15.4 — Controlled ingestion](docs/phase-15-4-ingestion.md): **passed locally, 80 total tests.**\n- [Batch 15.5 — History and change detection](docs/phase-15-5-history.md): implemented; local test execution pending.
+- [Batch 15.3 — Storage foundation](docs/phase-15-3-storage.md): **passed locally, 69 total tests.**
+- [Batch 15.4 — Controlled ingestion](docs/phase-15-4-ingestion.md): **passed locally, 80 total tests.**
+- [Batch 15.5 — History and change detection](docs/phase-15-5-history.md): **passed locally, 91 total tests.**
 
 ## Roadmap
 1. Security and test-only bootstrap.
