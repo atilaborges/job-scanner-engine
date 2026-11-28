@@ -1,6 +1,6 @@
 # Phase 15.4 — controlled ingestion
 
-Status: implemented; local test execution pending.
+Status: **PASS — executed on Android via Termux (2026-11-28)**.
 
 ## Scope
 Bounded offline ingestion of manually supplied records or local JSON files, followed by the shared normalization contract.
@@ -18,7 +18,7 @@ Bounded offline ingestion of manually supplied records or local JSON files, foll
 - No real job data, candidate profile, private reports, network, credentials, cloud services, or paid services.
 - This does not establish permission to ingest from any external portal.
 
-## Files
+## Test evidence\n- Command: `python -m unittest discover -s tests -v`\n- Environment: Android, Termux, Python.\n- Result: **80 tests run, all passed (OK), zero failures.**\n- Evidence reported by project owner.\n- Local execution; not a GitHub Actions run.\n\n## Files
 - `core/ingestion.py`
 - `tests/test_phase_15_4_ingestion.py`
 
