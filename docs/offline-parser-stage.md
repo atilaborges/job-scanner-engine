@@ -1,10 +1,10 @@
-# Offline HTML parser stage
+# Offline structured HTML parser stage
 
-This stage adds a standard-library HTML parser and synthetic fixture tests only.
+Parser functions read local HTML strings only, no network access.
+The synthetic fixture now uses semantic class names (job-card, company, location,
+description) to demonstrate extraction of structured listing fields. These
+selectors are a generic fixture contract, not verified selectors for the live
+Navega Mais Empregos website.
 
-- Parses HTML supplied locally; it does not fetch remote pages.
-- Extracts links containing the observed `/oportunidade/` route.
-- Produces title, absolute URL, and enclosing container text as a provisional description field.
-- Uses synthetic HTML fixtures, not copied portal HTML.
-- Does not infer employer, location, salary, or other structured fields.
-- Live source access remains disabled pending source terms, permission, and access review.
+Live retrieval and source-specific selector mapping remain disabled pending
+source policy/access review and fixture capture from permitted material.
