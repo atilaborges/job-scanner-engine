@@ -1,5 +1,15 @@
 """Generic, profile-neutral listing filters."""
 
+import unicodedata
+
+
+def _fold(value):
+    value = value.casefold()
+    return "".join(
+        char for char in unicodedata.normalize("NFKD", value)
+        if not unicodedata.combining(char)
+    )
+
 
 def filter_listings(listings, filters=None):
     if not isinstance(listings, list):
@@ -18,7 +28,7 @@ def filter_listings(listings, filters=None):
             if not isinstance(needle, str):
                 raise TypeError("filter values must be strings")
             value = item.get(field)
-            if not isinstance(value, str) or needle.casefold() not in value.casefold():
+            if not isinstance(value, str) or _fold(needle) not in _fold(value):
                 return False
         return True
     return [item for item in listings if matches(item)]
