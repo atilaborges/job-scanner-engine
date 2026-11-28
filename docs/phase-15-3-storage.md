@@ -1,6 +1,6 @@
 # Phase 15.3 — storage foundation
 
-Status: implementation pending local test execution.
+Status: **PASS — executed on Android via Termux (2026-11-28)**.
 
 ## Scope
 A local SQLite storage primitive for generic listing records. This is not a profile store.
@@ -18,7 +18,7 @@ A local SQLite storage primitive for generic listing records. This is not a prof
 - Storage paths supplied by caller; test DBs are temporary and cleaned up.
 - The module is a local prototype, not yet hardened for concurrent production use, migration, encryption, or backup.
 
-## Files
+## Test evidence\n- Command: `python -m unittest discover -s tests -v`\n- Environment: Android, Termux, Python.\n- Result: **69 tests run, all passed (OK), zero failures.**\n- Evidence provided by project owner via terminal screenshot.\n- Local execution; not a GitHub Actions run.\n\n## Files
 - `core/storage.py`
 - `tests/test_phase_15_3_storage.py`
 
