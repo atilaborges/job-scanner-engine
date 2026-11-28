@@ -1,6 +1,6 @@
 # Phase 15.2 — private profile criteria validation
 
-Status: implemented validation utility and synthetic tests; no real profile/configuration integration.
+Status: **PASS — executed on Android via Termux (2026-11-28)**. No real profile/configuration integration.
 
 ## Scope
 - Validate a criteria payload shape using synthetic data only.
@@ -23,6 +23,13 @@ Status: implemented validation utility and synthetic tests; no real profile/conf
 - No private storage, integration, collection or delivery.
 - No logging of profile values.
 - This validates a criteria payload only; it does not implement secure storage.
+
+## Test evidence
+- Command: `python -m unittest discover -s tests -v`
+- Environment: Android, Termux, Python.
+- Result: **57 tests run, all passed (OK), zero failures.**
+- Evidence provided by project owner.
+- Local execution; not a GitHub Actions run.
 
 ## Files
 - `core/profile_validation.py`
