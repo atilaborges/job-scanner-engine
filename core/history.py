@@ -25,13 +25,34 @@ class ListingHistory:
         conn = sqlite3.connect(str(self.path))
         conn.execute("""
             CREATE TABLE IF NOT EXISTS listing_history (
+                observation_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 record_key TEXT NOT NULL,
                 digest TEXT NOT NULL,
                 payload TEXT NOT NULL,
                 observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                PRIMARY KEY (record_key, digest)
+                UNIQUE (record_key, digest)
             )
         """)
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(listing_history)")}
+        if "observation_id" not in columns:
+            # Migrate the original composite-primary-key schema while preserving rows.
+            conn.execute("""
+                CREATE TABLE listing_history_new (
+                    observation_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    record_key TEXT NOT NULL,
+                    digest TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE (record_key, digest)
+                )
+            """)
+            conn.execute("""
+                INSERT INTO listing_history_new(record_key,digest,payload,observed_at)
+                SELECT record_key,digest,payload,observed_at
+                FROM listing_history ORDER BY observed_at, rowid
+            """)
+            conn.execute("DROP TABLE listing_history")
+            conn.execute("ALTER TABLE listing_history_new RENAME TO listing_history")
         return conn
 
     def record_observation(self, record):
