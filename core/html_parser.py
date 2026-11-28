@@ -48,8 +48,22 @@ class _TreeParser(HTMLParser):
         self.stack[-1].parts.append(data)
 
 
+def _walk(node):
+    yield node
+    for child in node.children:
+        yield from _walk(child)
+
+
+def _has_class(node, class_name):
+    return class_name in node.attrs.get("class", "").split()
+
+
+def _find_all(node, predicate):
+    return [candidate for candidate in _walk(node) if predicate(candidate)]
+
+
 def parse_job_links(html: str, base_url: str = SOURCE_BASE) -> list[dict]:
-    """Extract job-link records from HTML, using nearest article/list/div container."""
+    """Extract links and enclosing text from local HTML."""
     parser = _TreeParser()
     parser.feed(html)
     records = []
@@ -59,20 +73,36 @@ def parse_job_links(html: str, base_url: str = SOURCE_BASE) -> list[dict]:
         href = node.attrs.get("href", "")
         if "/oportunidade/" not in href:
             continue
-        title = node.text()
         container = node
         while container.parent and container.tag not in {"article", "li", "div"}:
             container = container.parent
-        text = container.text()
         records.append({
-            "title": title or None,
+            "title": node.text() or None,
             "url": urljoin(base_url, href),
-            "description": text or None,
+            "description": container.text() or None,
         })
     return records
 
 
-def _walk(node):
-    yield node
-    for child in node.children:
-        yield from _walk(child)
+def parse_job_cards(html: str, base_url: str = SOURCE_BASE) -> list[dict]:
+    """Parse generic semantic job-card fixtures into provisional listing records."""
+    parser = _TreeParser()
+    parser.feed(html)
+    cards = _find_all(parser.root, lambda node: _has_class(node, "job-card"))
+    records = []
+    for card in cards:
+        links = _find_all(card, lambda node: node.tag == "a" and "/oportunidade/" in node.attrs.get("href", ""))
+        if not links:
+            continue
+        link = links[0]
+        def field(class_name):
+            found = _find_all(card, lambda node: _has_class(node, class_name))
+            return found[0].text() or None if found else None
+        records.append({
+            "title": link.text() or None,
+            "url": urljoin(base_url, link.attrs.get("href", "")),
+            "company": field("company"),
+            "location": field("location"),
+            "description": field("description"),
+        })
+    return records
