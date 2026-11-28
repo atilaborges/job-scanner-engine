@@ -41,7 +41,7 @@ class ListingHistory:
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT digest FROM listing_history WHERE record_key=? "
-                "ORDER BY observed_at DESC LIMIT 1", (key,)
+                "ORDER BY observation_id DESC LIMIT 1", (key,)
             ).fetchone()
             if row and row[0] == digest:
                 return {"record_key": key, "changed": False, "digest": digest}
@@ -56,7 +56,7 @@ class ListingHistory:
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT payload, observed_at, digest FROM listing_history "
-                "WHERE record_key=? ORDER BY observed_at, digest", (record_key,)
+                "WHERE record_key=? ORDER BY observation_id", (record_key,)
             ).fetchall()
         return [{"payload": json.loads(row[0]), "observed_at": row[1],
                  "digest": row[2]} for row in rows]
