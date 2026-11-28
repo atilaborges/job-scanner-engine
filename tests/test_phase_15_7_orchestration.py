@@ -8,7 +8,7 @@ from core.orchestration import run_offline_workflow
 FIXTURE = """
 <html><body>
 <div class="job-card">
-<a href="https://example.invalid/jobs/1"><h2>Commercial Analyst</h2></a>
+<a href="https://example.invalid/oportunidade/commercial-1"><h2>Commercial Analyst</h2></a>
 <p class="company">Synthetic Co</p><p class="location">Navegantes</p>
 </div>
 </body></html>
