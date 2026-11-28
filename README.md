@@ -51,3 +51,5 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 ## Phase 16 progress
 - [Phase 16.1 technical audit](docs/phase-16-1-audit.md): closed with limited audit evidence.
 - [Phase 16.2 private profile contract](docs/phase-16-2-private-profile-contract.md): synthetic-only contract specification; no real profile data or integration.
+
+- Phase 16.2 validator: `core/private_profile.py`; synthetic contract tests: `tests/test_phase_16_2_profile_contract.py`.
