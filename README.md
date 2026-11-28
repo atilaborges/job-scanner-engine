@@ -53,3 +53,9 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 - [Phase 16.2 private profile contract](docs/phase-16-2-private-profile-contract.md): synthetic-only contract specification; no real profile data or integration.
 
 - Phase 16.2 validator: `core/private_profile.py`; synthetic contract tests: `tests/test_phase_16_2_profile_contract.py`.
+
+
+### Phase 16.3 (synthetic isolation)
+- `tests/test_phase_16_3_isolation.py`
+- `docs/phase-16-3-isolation.md`
+- `docs/phase-16-3-test-protocol.md`
