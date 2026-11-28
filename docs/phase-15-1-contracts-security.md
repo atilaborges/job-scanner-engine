@@ -1,6 +1,6 @@
 # Phase 15.1 — contracts and security
 
-Status: implementation of offline contract checks; no collector activation.
+Status: **PASS — executed on Android via Termux (2026-11-28)**. Collector remains disabled.
 
 ## Scope
 - Check the generic source connector's contract (list of dictionary records).
@@ -23,6 +23,13 @@ Status: implementation of offline contract checks; no collector activation.
 - No candidate profile, salary, personal history, private criteria, or report data.
 - No secrets or authentication.
 - No workflow changes, scheduling, live sources, persistence, or paid services.
+
+## Test evidence
+- Command: `python -m unittest discover -s tests -v`
+- Environment: Android, Termux, Python.
+- Result: **46 tests run, all passed (OK), zero failures.**
+- Evidence was provided by the project owner via terminal screenshot.
+- Tests executed locally; this was not a GitHub Actions run.
 
 ## Tests
 Implemented in `tests/test_phase_15_1_contracts.py`. Execute locally with:
