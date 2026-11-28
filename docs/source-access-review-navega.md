@@ -23,3 +23,9 @@ Do not include candidate-profile data, rankings, personal reports, cookies, acco
 
 ## Reassessment conditions
 A source-specific live adapter may be considered only after source rules/permission and a conservative rate limit are established. No bypassing login, CAPTCHA, access restrictions, or anti-bot protections.
+
+## User-provided page inspection
+- User-provided screenshots show a public vacancy detail page and its footer area.
+- Detail-page text visibly includes schedule, contract-model section, workplace, modality, publication date, and expiration date.
+- The screenshots are used only as structural observations; no screenshot or candidate-related information is committed.
+- These observations do not establish permission for automated fetching or selectors for the site's DOM.
