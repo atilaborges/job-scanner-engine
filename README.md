@@ -26,7 +26,11 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 - [Gap register](docs/gap-register-phase-14.md)
 - [Navega source access review](docs/source-access-review-navega.md)
 
-## Phase 15 test batches\n- [Batch 15.1 — Contracts and security](docs/phase-15-1-contracts-security.md): offline synthetic checks; no collection activation.\n\n## Phase 15 batches\n- [Batch 15.1 — Contracts and security](docs/phase-15-1-contracts-security.md): passed locally, 46 tests.\n- [Batch 15.2 — Private criteria validation](docs/phase-15-2-profile-validation.md): implemented; validation pending local execution.\n\n## Roadmap
+## Phase 15 batches
+- [Batch 15.1 — Contracts and security](docs/phase-15-1-contracts-security.md): **passed locally, 46 tests.**
+- [Batch 15.2 — Private criteria validation](docs/phase-15-2-profile-validation.md): **passed locally, 57 total tests.**
+
+## Roadmap
 1. Security and test-only bootstrap.
 2. Connector contract, normalization, and offline utilities.
 3. Source-specific permission/access review and approved ingestion method.
