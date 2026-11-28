@@ -1,12 +1,15 @@
 """Offline pipeline orchestration: parsing, normalization, validation, deduplication."""
 from core.html_parser import parse_job_cards
-from core.normalizer import normalize_job
-from core.validation import validate_record
-from core.deduplication import deduplicate_records
+from core.normalizer import normalize_listing
+from core.validation import validate_listing
+from core.deduplication import deduplicate
+
+
+SOURCE_ID = "navega_fixture"
 
 
 def process_html_pages(html_pages):
-    """Process a list of locally supplied HTML pages; never fetches the network."""
+    """Process locally supplied HTML pages; never fetches the network."""
     if not isinstance(html_pages, list):
         raise TypeError("html_pages must be a list of strings")
     records = []
@@ -14,12 +17,8 @@ def process_html_pages(html_pages):
     for index, html in enumerate(html_pages, start=1):
         if not isinstance(html, str):
             raise TypeError(f"page {index} must be a string")
-        parsed = parse_job_cards(html)
-        for item in parsed:
-            normalized = normalize_job(item)
-            result = validate_record(normalized)
+        for item in parse_job_cards(html):
+            normalized = normalize_listing(item, SOURCE_ID)
+            warnings.extend([f"page {index}: {warning}" for warning in validate_listing(normalized)])
             records.append(normalized)
-            if result:
-                warnings.extend([f"page {index}: {warning}" for warning in result])
-    unique = deduplicate_records(records)
-    return {"records": unique, "warnings": warnings}
+    return {"records": deduplicate(records), "warnings": warnings}
