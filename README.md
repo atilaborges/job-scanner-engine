@@ -41,3 +41,8 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 4. Private profile integration, only after security design and explicit approval.
 5. Private result delivery and duplicate tracking.
 6. Scheduled production operation after user approval.
+
+
+## Phase 16 — Safe operational preparation
+- [Phase 16 plan](docs/phase-16-safe-plan.md): seven controlled batches; no live collection or activation.
+- [Phase 16.1 audit checklist](docs/phase-16-1-audit.md): audit checklist prepared; execution evidence pending.
