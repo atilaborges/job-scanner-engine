@@ -1,3 +1,4 @@
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,6 +63,32 @@ class ListingHistoryTests(unittest.TestCase):
     def test_non_finite_rejected(self):
         with self.assertRaises(ValueError):
             self.history.record_observation(self.record(value=float("inf")))
+
+    def test_migrates_legacy_history_schema(self):
+        legacy_path = Path(self.tmp.name) / "legacy.db"
+        with sqlite3.connect(legacy_path) as conn:
+            conn.execute("""
+                CREATE TABLE listing_history (
+                    record_key TEXT NOT NULL,
+                    digest TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    observed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    PRIMARY KEY (record_key, digest)
+                )
+            """)
+            conn.execute(
+                "INSERT INTO listing_history(record_key,digest,payload) VALUES (?,?,?)",
+                ("legacy-key", "old-digest", '{"title":"Old"}')
+            )
+        migrated = ListingHistory(legacy_path)
+        with migrated._connect() as conn:
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(listing_history)")}
+            self.assertIn("observation_id", columns)
+            row = conn.execute(
+                "SELECT payload FROM listing_history WHERE record_key=?",
+                ("legacy-key",)
+            ).fetchone()
+            self.assertEqual(row[0], '{"title":"Old"}')
 
     def test_count_by_key(self):
         self.history.record_observation(self.record())
