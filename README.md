@@ -46,3 +46,8 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 ## Phase 16 — Safe operational preparation
 - [Phase 16 plan](docs/phase-16-safe-plan.md): seven controlled batches; no live collection or activation.
 - [Phase 16.1 audit checklist](docs/phase-16-1-audit.md): audit checklist prepared; execution evidence pending.
+
+
+## Phase 16 progress
+- [Phase 16.1 technical audit](docs/phase-16-1-audit.md): closed with limited audit evidence.
+- [Phase 16.2 private profile contract](docs/phase-16-2-private-profile-contract.md): synthetic-only contract specification; no real profile data or integration.
