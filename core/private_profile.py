@@ -6,6 +6,7 @@ load secrets, connect to external services, or collect job listings.
 from __future__ import annotations
 
 import json
+import copy
 import math
 from pathlib import Path
 from typing import Any
@@ -86,10 +87,7 @@ def validate_profile_config(config: Any) -> dict[str, Any]:
             if not isinstance(config[field], dict):
                 raise ProfileConfigError(f"Invalid field: {field}")
             _validate_json_value(config[field], field)
-    return config
-
-
-def load_profile_config(path: str | Path) -> dict[str, Any]:
+    # Return a detached copy so callers cannot mutate the original input through the validated result.\n    return copy.deepcopy(config)\n\n\ndef load_profile_config(path: str | Path) -> dict[str, Any]:
     path = Path(path)
     try:
         if path.stat().st_size > MAX_BYTES:
