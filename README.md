@@ -28,7 +28,7 @@ Phase 14 planning consolidation is documented. Offline processing and utilities 
 
 ## Phase 15 batches
 - [Batch 15.1 — Contracts and security](docs/phase-15-1-contracts-security.md): **passed locally, 46 tests.**
-- [Batch 15.2 — Private criteria validation](docs/phase-15-2-profile-validation.md): **passed locally, 57 total tests.**
+- [Batch 15.2 — Private criteria validation](docs/phase-15-2-profile-validation.md): **passed locally, 57 total tests.**\n- [Batch 15.3 — Storage foundation](docs/phase-15-3-storage.md): implemented; local test execution pending.
 
 ## Roadmap
 1. Security and test-only bootstrap.
